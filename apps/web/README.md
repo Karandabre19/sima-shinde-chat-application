@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Quick Talk Web App
 
-## Getting Started
+This folder contains the Next.js frontend for the Quick Talk real-time chat application.
 
-First, run the development server:
+For the full project report, architecture, WebSocket explanation, backend details, and M.Tech project documentation, see the root [README.md](../../README.md).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What This App Does
+
+The web app provides:
+
+- Login screen for choosing a chat username.
+- Chat screen for viewing online users.
+- One-to-one real-time messaging.
+- Typing indicators.
+- Connection and error states.
+- Responsive UI built with Tailwind CSS.
+
+## Main Files
+
+```text
+src/app/page.tsx                  -> Login route
+src/app/chat/page.tsx             -> Chat route
+src/components/auth/Login.tsx     -> Login UI
+src/components/chat/Chat.tsx      -> Main chat state and layout
+src/components/chat/UserList.tsx  -> Online users
+src/components/chat/MessageList.tsx
+src/components/chat/MessageInput.tsx
+src/lib/socket.ts                 -> Browser WebSocket client
+src/lib/storage.ts                -> sessionStorage username helper
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Install dependencies from the repository root:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm install
+```
 
-## Learn More
+Run the default frontend:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm --filter quick-talk dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+http://localhost:3000
+```
 
-## Deploy on Vercel
+## Multiple Frontend Ports
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app can run on multiple ports for testing multiple users:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm --dir apps/web dev:3000
+pnpm --dir apps/web dev:3001
+pnpm --dir apps/web dev:3002
+pnpm --dir apps/web dev:3003
+```
+
+Each port uses a separate Next.js output directory such as `.next-3000` or `.next-3001`.
+
+The frontend connects to the backend WebSocket server at:
+
+```text
+ws://localhost:5500/ws
+```
+
+Start the backend before testing real-time chat:
+
+```bash
+pnpm --filter quick-talk-backend dev
+```
